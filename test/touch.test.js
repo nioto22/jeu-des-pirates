@@ -113,6 +113,27 @@ async function bigBench(browser, width, height) {
   await ctx.close(); console.log(`bench ${width}x${height} ok`);
 }
 
+// An unfolded Android foldable has none of the stack's fonts: the fallback must still come out heavy, or the hard
+// text-shadow copies (outline corners, drop) separate from thin strokes and the menu words look doubled.
+async function foldTitle(browser) {
+  const ua = 'Mozilla/5.0 (Linux; Android 14; SM-F956B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+  for (const viewport of [{ width: 1490, height: 1200 }, { width: 566, height: 470 }]) {
+    const { ctx, page, errors } = await open(browser, SAVE, { viewport, deviceScaleFactor: 2.75, isMobile: true, hasTouch: true, userAgent: ua });
+    await page.addStyleTag({ content: 'html, body { font-family: sans-serif !important; }' });
+    const r = await page.evaluate(() => [...document.querySelectorAll('h1 span, #play, #fresh, #title .link')].map(el => {
+      const s = getComputedStyle(el), c = document.createElement('canvas'), g = c.getContext('2d');
+      // Stem of an "I" drawn 100px high in the element's resolved font: ~8px for a regular weight, 14px+ for bold.
+      c.width = c.height = 200; g.font = `${s.fontWeight} 100px ${s.fontFamily}`; g.fillText('I', 50, 150);
+      const row = g.getImageData(0, 110, 200, 1).data; let stem = 0; for (let i = 3; i < row.length; i += 4) if (row[i] > 128) stem++;
+      return { what: el.id || el.textContent.trim(), weight: s.fontWeight, synth: s.fontSynthesisWeight, stem };
+    }));
+    await page.waitForTimeout(300); await page.screenshot({ path: path.join(SHOTS, `pliable-titre-${viewport.width}.png`) });
+    for (const t of r) assert.ok(t.weight === '900' && t.synth === 'none' && t.stem >= 12, `heavy fallback font for ${JSON.stringify(t)}`);
+    assert.deepEqual(errors, []); await ctx.close();
+    console.log(`foldable ${viewport.width}: title fallback font heavy (stems ${r.map(t => t.stem).join(', ')})`);
+  }
+}
+
 // Keyboard and mouse: nothing touch shows; the long captain name fits its tag; slow frames drop the character shadows.
 async function desktop(browser) {
   const { ctx, page } = await open(browser, SAVE);
@@ -134,7 +155,7 @@ async function desktop(browser) {
   try {
     await play(browser, 'ipad'); await play(browser, 'android');
     await bigBench(browser, 1024, 768); await bigBench(browser, 960, 540);
-    await desktop(browser);
+    await foldTitle(browser); await desktop(browser);
   } finally { await browser.close(); }
   console.log('touch ok, screenshots in ' + SHOTS);
 })().catch(e => { console.error(e); process.exit(1); });

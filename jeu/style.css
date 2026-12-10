@@ -1,6 +1,6 @@
 :root { --ink: #1e2b3a; --orange: #ff8a2a; --gold: #ffc93c; --red: #e8413c; --teal: #2aa7a1; --violet: #7b3fa0; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #9fe0f5; font-family: "Arial Rounded MT Bold", "Nunito", "Trebuchet MS", sans-serif; color: #fff; user-select: none; -webkit-user-select: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #9fe0f5; font-family: "Arial Rounded MT Bold", "Nunito", "Trebuchet MS", sans-serif; font-weight: 900; font-synthesis: none; color: #fff; user-select: none; -webkit-user-select: none; }
 #game, #game canvas { position: fixed; inset: 0; display: block; }
 [hidden] { display: none !important; }
 #hud { position: fixed; inset: 0; pointer-events: none; }
@@ -30,7 +30,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #9fe0f5; fon
 
 #bubble, .word { position: absolute; left: 0; top: 0; will-change: transform; }
 #bubble { display: flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); text-shadow: none; border-radius: 18px; padding: 7px 12px; box-shadow: 0 4px 0 rgba(30, 43, 58, .45); }
-#bubble b, .key { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 10px; background: var(--gold); color: var(--ink); text-shadow: none; font-size: 24px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18); font-weight: normal; }
+#bubble b, .key { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 10px; background: var(--gold); color: var(--ink); text-shadow: none; font-size: 24px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18); font-weight: inherit; }
 #bubble i { display: block; width: 42px; height: 42px; } #bubble svg { width: 42px; height: 42px; filter: none; }
 .word { font-size: 38px; white-space: nowrap; }
 #hint { position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; animation: pulse 1s infinite alternate ease-in-out; font-size: 26px; }
@@ -41,17 +41,17 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #9fe0f5; fon
 #banner.on { opacity: 1; transform: none; }
 #news { position: absolute; top: 44%; left: 50%; transform: translate(-50%, 0) scale(.5); opacity: 0; transition: opacity .3s, transform .4s cubic-bezier(.3, 1.8, .5, 1); background: rgba(30, 43, 58, .55); border-radius: 26px; padding: 12px 26px 18px; text-align: center; }
 #news.on { opacity: 1; transform: translate(-50%, 0); }
-#news b { display: block; font-size: 46px; color: var(--gold); font-weight: normal; }
+#news b { display: block; font-size: 46px; color: var(--gold); font-weight: inherit; }
 #news div { display: flex; gap: 18px; justify-content: center; } #news svg { width: 110px; height: 92px; }
 #cross { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(30, 43, 58, .5); display: none; }
 #fade { position: fixed; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; transition: opacity .5s; }
 
 .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
 .dim { background: rgba(30, 43, 58, .55); }
-h1 { margin: 0; font-size: min(11vw, 120px); line-height: .98; font-weight: normal; color: var(--gold); }
+h1 { margin: 0; font-size: min(11vw, 120px); line-height: .98; font-weight: inherit; color: var(--gold); }
 h1 span { display: block; } h1 span + span { color: #fff; font-size: .78em; }
 h1 { text-shadow: -4px -4px 0 var(--ink), 4px -4px 0 var(--ink), -4px 4px 0 var(--ink), 4px 4px 0 var(--ink), 0 10px 0 var(--ink); }
-h2 { margin: 0; font-size: min(80px, 13vh); font-weight: normal; } p { margin: 0; font-size: 36px; }
+h2 { margin: 0; font-size: min(80px, 13vh); font-weight: inherit; } p { margin: 0; font-size: 36px; }
 button { font: inherit; border: 0; cursor: pointer; color: #fff; text-shadow: 0 3px 0 rgba(30, 43, 58, .5); border-radius: 24px; }
 .big { font-size: 54px; padding: 16px 56px 20px; background: var(--orange); box-shadow: 0 9px 0 #c25f10; }
 .small { font-size: 26px; padding: 10px 26px 12px; background: var(--teal); box-shadow: 0 6px 0 #1b7571; }
