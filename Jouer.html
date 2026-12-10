@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les pirates des dix îles</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="jeu/style.css">
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" hidden>
+  <div id="life"><div id="hearts"></div><div id="hats"></div></div>
+  <div id="foes"></div>
+  <div id="mapbox"><canvas id="map" width="340" height="340"></canvas><div id="level"></div></div>
+  <div id="items"></div>
+  <div id="jail"></div>
+  <div id="ammo"></div>
+  <div id="bubble" hidden><b>E</b><i></i></div>
+  <div id="hint" hidden></div>
+  <div id="place"></div>
+  <div id="banner"></div>
+  <div id="news"><b>NOUVEAU !</b><div></div></div>
+  <div id="cross"></div>
+  <div id="words"></div>
+</div>
+<div id="touch">
+  <div id="pad"></div>
+  <div id="stick"><i></i></div>
+  <button id="t-pause" class="tb" aria-label="Pause"></button>
+  <button id="t-view" class="tb" aria-label="Voir par les yeux"></button>
+  <button id="t-jump" class="tb" aria-label="Sauter"></button>
+  <button id="t-hand" class="tb" aria-label="La main"></button>
+  <button id="t-fire" class="tb" aria-label="Tirer"></button>
+</div>
+<div id="fade"></div>
+
+<div id="title" class="screen">
+  <h1><span>LES PIRATES</span><span>DES DIX ÎLES</span></h1>
+  <button id="play" class="big">JOUER</button>
+  <button id="fresh" class="small" hidden>Nouvelle partie</button>
+  <button id="back" class="small" hidden></button>
+  <div id="sure" hidden><p>Tout effacer ?</p><button id="no" class="big">NON</button><button id="yes" class="small">OUI</button></div>
+  <div class="keys"></div>
+  <div id="about">
+    <button id="export" class="link" hidden>Enregistrer la partie dans un fichier</button>
+    <button id="import" class="link">Ouvrir une partie</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <p>Jeu imaginé par Raphaël, 2026 — réalisé avec Claude Code (Claude Opus 5.5)</p>
+  </div>
+</div>
+
+<div id="pause" class="screen dim" hidden>
+  <h2>PAUSE</h2>
+  <button id="resume" class="big">JOUER</button>
+  <button id="sound" class="small"></button>
+  <div class="keys"></div>
+</div>
+
+<div id="bench" class="screen dim" hidden>
+  <div id="stock"></div>
+  <div id="cards"></div>
+  <button id="leave" class="small">FERMER</button>
+</div>
+
+<div id="won" class="screen" hidden>
+  <h1><span>TU AS GAGNÉ !</span></h1>
+  <div id="stars"></div>
+  <p>Encore plus de pirates !</p>
+  <p id="remind" hidden>Pour ne jamais perdre ta partie : <button id="keep" class="link">l'enregistrer dans un fichier</button></p>
+  <button id="next" class="big"></button>
+</div>
+
+<div id="turn"></div>
+<noscript>Il faut activer JavaScript pour jouer.</noscript>
+<script src="jeu/three.min.js"></script>
+<script src="jeu/rules.js"></script>
+<script src="jeu/audio.js"></script>
+<script src="jeu/models.js"></script>
+<script src="jeu/world.js"></script>
+<script src="jeu/islands.js"></script>
+<script src="jeu/fx.js"></script>
+<script src="jeu/actors.js"></script>
+<script src="jeu/hud.js"></script>
+<script src="jeu/game.js"></script>
+<script src="jeu/touch.js"></script>
+</body>
+</html>
